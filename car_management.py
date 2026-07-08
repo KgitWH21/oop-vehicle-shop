@@ -17,7 +17,16 @@ class CarManager:
         #update instance to dictionary
         Car.all_cars[self._id] = self
     
-    def add_car()
-
+    # -- Class  
+    @classmethod
+    def display_cars(cls):
+        # make a summary of all cars
+        if cls.all_cars == {}:
+            print("There are no cars in the system.")
+            return
+        print("--All Cars--")
+        for car_id, car in cls.all_cars.items():
+            print(f"ID {car_id}: {car._year} {car._make} {car._model}")
+            
 print("---- WELCOME ----")
 print
