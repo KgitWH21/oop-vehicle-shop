@@ -43,7 +43,7 @@ class CarManager:
     
     def add_service(self, service_name:str):
         #Adds new service to the vehicle record
-        self._services.append(service_same)
+        self._services.append(service_name)
         print(f"Success: '{service_name}' added to car ID {self._id}.")
     
     def update_mileage(self, new_mileage:int):
