@@ -5,9 +5,9 @@ class CarManager:
     total_cars = 0
     
     def __init__(self, make:str, model:str, year:int, mileage:int):
-        Car.total_cars += 1
+        CarManager.total_cars += 1
         
-        self._id = Car.total_cars
+        self._id = CarManager.total_cars
         self._make = make
         self._model = model
         self._year = year
@@ -15,7 +15,7 @@ class CarManager:
         self._services = []
         
         #update instance to dictionary
-        Car.all_cars[self._id] = self
+        CarManager.all_cars[self._id] = self
     
     # -- Class  
     @classmethod
@@ -41,17 +41,19 @@ class CarManager:
         else:
             print("No service recorded.")
     
-    def add_service(self, service_name):
+    def add_service(self, service_name:str):
         #Adds new service to the vehicle record
         self._services.append(service_same)
         print(f"Success: '{service_name}' added to car ID {self._id}.")
     
-    def update_mileage(self, new_mileage):
+    def update_mileage(self, new_mileage:int):
         if new_mileage >= self._mileage:
             self._mileage = new_mileage
             print(f"Good to go: Mileage updated to {self._mileage:,} miles.")
         else:
             print("Error. New mileage can't be lower than current mileage.")
+
+
+    
             
-print("---- WELCOME ----")
-print
+
