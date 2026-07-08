@@ -4,7 +4,7 @@ class CarManager:
     # int to track all cars
     total_cars = 0
     
-    def __init__(self, make, model, year, mileage):
+    def __init__(self, make:str, model:str, year:int, mileage:int):
         Car.total_cars += 1
         
         self._id = Car.total_cars
@@ -27,6 +27,31 @@ class CarManager:
         print("--All Cars--")
         for car_id, car in cls.all_cars.items():
             print(f"ID {car_id}: {car._year} {car._make} {car._model}")
+    
+    # create instance methods
+    def show_details(self):
+        # display details for a specific car
+        print(f"--Car {self._id} details--")
+        print(f"Make: {self._make}")
+        print(f"Model: {self._model}")
+        print(f"Year: {self._mileage:,} miles")
+        
+        if self._services:
+            print("Services: " + ", ".join(self._services))
+        else:
+            print("No service recorded.")
+    
+    def add_service(self, service_name):
+        #Adds new service to the vehicle record
+        self._services.append(service_same)
+        print(f"Success: '{service_name}' added to car ID {self._id}.")
+    
+    def update_mileage(self, new_mileage):
+        if new_mileage >= self._mileage:
+            self._mileage = new_mileage
+            print(f"Good to go: Mileage updated to {self._mileage:,} miles.")
+        else:
+            print("Error. New mileage can't be lower than current mileage.")
             
 print("---- WELCOME ----")
 print
